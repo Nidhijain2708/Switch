@@ -1,0 +1,156 @@
+SQL -> language
+structured query language
+
+RDBMS->relational database managament system
+
+MySQL->MySQL first open-source RDBMS -> software -> PHP and Apache web server
+
+database->collection of data, easily accessed (digital)
+software app -> db manange -> DBMS
+
+db
+1. relational 2. non relational
+tables          not in tables
+RDBMS
+MySQL, MSSQL     MongoDB
+
+SQL
+SEQUEL SQL
+structured english query language
+
+schema->rows and columns->design
+
+create?
+drop?
+create database db_name;
+drop database db_name;
+
+table -> id(int), name(varchar), age(int) id->primary key
+create table tb_name(
+    id int primary_key,
+    name varchar(50),
+    age int
+);
+
+datatypes in sql:
+1. int
+2. varchar(50)
+3. double
+4. char(50)
+5. blob
+4. biginit
+6. tinyint
+7. boolean
+8. bit
+9. float
+10. date
+11. year
+
+signed unsigned
+
+types of sql commands:
+DDL -> data definition language -> create, alter, drop, rename and truncate
+DQL -> data query language -> select
+DML -> data manipulation language -> update, insert, delete
+TCL -> transaction control language -> transaction, commit, rollback
+DCL -> data control language -> grand, revoke
+
+table related queries:
+create
+select * from tb_name
+
+create table tb_name(
+    id int,
+    name varchar(50),
+    age int not null,
+    primary key(id)
+);
+
+insert data?
+insert into tb_name
+    values (101, "Nidhi")
+;
+
+insert into tb_name
+(id, name)
+values
+(102, "arjun");
+
+primary key
+
+constraints:
+not null
+primary key
+unique
+
+table -> salary -> id, salary -> default salary->25000
+create table salary(
+    id int primary key
+    salary int default 25000
+);
+
+constraint constraint_name _________
+
+create table tb_name(
+    id int,
+    name varchar(50),
+    age int not null,
+    city varchar(50),
+    primary_key(id)
+);
+
+students -> name -> i
+select name from students where name like '%i%';
+
+students->city -> delhi, mumbai, ggn
+select * from students where city in('delhi','mumbai');
+
+aggregate functions
+count
+max
+min
+avg
+sum
+
+count no. of students in each city?
+delhi 3
+mumbai 2
+pune 1
+....
+
+select city, count(name) from students group by city;
+
+select
+from table
+where
+group
+having
+order
+
+add column?
+alter table tb_name add column_name datatype constraint;
+
+rename table?
+alter table tb_name
+rename to new_tb_name;
+
+rename column?
+alter table tb_name
+change column column_name new_col_name datatype constraint;
+
+joins
+inner join outer join
+            left, right, full
+
+select col from tableA
+inner join tableB
+on tableA.col==tableB.col;
+
+full join in MySQL:
+select * from A
+left join B
+on A.col1=B.col1
+union
+select * from A
+right join B
+on A.col1=B.col1;
